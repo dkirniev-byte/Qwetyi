@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Crystal Clean Collective</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, Arial;
+    background: linear-gradient(180deg, #f9f6f0, #eee6d8);
+    color: #111;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+/* HEADER */
+header {
+    background: radial-gradient(circle at top, #000, #111);
+    color: #f6f1e7;
+    padding: 50px 20px 70px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* HAND-DRAWN DIAMOND */
+.logo {
+    width: 90px;
+    margin: 0 auto 10px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-8px);}
+}
+
+/* SMALL SPARKLE */
+.sparkle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    top: 12px;
+    right: 30px;
+    opacity: 0;
+    animation: sparkle 2.5s infinite;
+}
+
+@keyframes sparkle {
+    0% {opacity: 0; transform: scale(0);}
+    40% {opacity: 1; transform: scale(1);}
+    60% {opacity: 0;}
+    100% {opacity: 0;}
+}
+
+.lang-switch {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+.lang-switch button {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(135deg, #d6c6a5, #bfa477);
+}
+
+h1 {
+    margin-top: 15px;
+    font-size: 38px;
+    letter-spacing: 2px;
+}
+
+/* SECTIONS */
+section {
+    padding: 60px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 32px;
+}
+
+/* SERVICES */
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+}
+
+.card {
+    background: linear-gradient(145deg, #ffffff, #f3f0ea);
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+}
+
+.price {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 12px;
+    color: #bfa477;
+}
+
+/* CONTACT */
+.contact {
+    background: radial-gradient(circle at top, #111, #000);
+    color: white;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.btn {
+    display: inline-block;
+    margin: 12px;
+    padding: 16px 40px;
+    background: linear-gradient(135deg, #d6c6a5, #bfa477);
+    color: #000;
+    text-decoration: none;
+    border-radius: 35px;
+    font-weight: bold;
+}
+
+/* FORM */
+form {
+    max-width: 420px;
+    margin: 35px auto;
+    display: grid;
+    gap: 16px;
+}
+
+input, textarea {
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+}
+
+button.submit {
+    background: linear-gradient(135deg, #d6c6a5, #bfa477);
+    color: black;
+    border-radius: 30px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* FLOAT BUTTONS */
+.float {
+    position: fixed;
+    right: 18px;
+    z-index: 999;
+}
+
+.whatsapp {
+    bottom: 90px;
+}
+
+.instagram {
+    bottom: 18px;
+}
+
+.float img {
+    width: 58px;
+    transition: 0.2s;
+}
+
+.float img:hover {
+    transform: scale(1.15);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+    background: #000;
+    color: #999;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="lang-switch">
+<button onclick="setLang('ru')">RU</button>
+<button onclick="setLang('en')">EN</button>
+</div>
+
+<div style="position:relative; display:inline-block;">
+<svg class="logo" viewBox="0 0 100 100">
+  <polygon points="50,5 95,40 75,95 25,95 5,40"
+    fill="none" stroke="#d6c6a5" stroke-width="3"/>
+  <polyline points="50,5 75,40 50,95 25,40 50,5"
+    fill="none" stroke="#d6c6a5" stroke-width="2"/>
+</svg>
+<div class="sparkle"></div>
+</div>
+
+<h1 id="title">Crystal Clean Collective</h1>
+<p id="subtitle">Премиальная уборка в Тампе и окрестностях</p>
+</header>
+
+<section>
+<h2 id="servicesTitle">Наши услуги</h2>
+<div class="services">
+<div class="card"><h3 id="s1">Генеральная уборка</h3><div class="price">$120</div></div>
+<div class="card"><h3 id="s2">Регулярная уборка</h3><div class="price">$80</div></div>
+<div class="card"><h3 id="s3">После ремонта</h3><div class="price">$150</div></div>
+</div>
+</section>
+
+<section>
+<h2 id="why">Почему мы?</h2>
+<div class="services">
+<div class="card" id="w1">✅ Опытные клинеры</div>
+<div class="card" id="w2">✅ Экологичная химия</div>
+<div class="card" id="w3">✅ Без выходных</div>
+<div class="card" id="w4">✅ Гарантия качества</div>
+</div>
+</section>
+
+<div class="contact">
+<h2 id="contactTitle">Оставить заявку</h2>
+
+<form>
+<input type="text" placeholder="Ваше имя" required>
+<input type="tel" placeholder="Телефон" required>
+<textarea placeholder="Сообщение"></textarea>
+<button class="submit">Отправить заявку</button>
+</form>
+
+<p>📞 Lucy: +1 (888) 888-8888</p>
+<p>📞 Viktoria: +1 (888) 888-8888</p>
+
+<a href="tel:+18888888888" class="btn" id="callbtn">Позвонить</a>
+</div>
+
+<a href="https://wa.me/18888888888" target="_blank" class="float whatsapp">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+</a>
+
+<a href="https://instagram.com/" target="_blank" class="float instagram">
+<img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png">
+</a>
+
+<footer>
+© 2025 Crystal Clean Collective • Tampa, FL
+</footer>
+
+<script>
+function setLang(lang) {
+if(lang==="ru"){
+subtitle.innerText="Премиальная уборка в Тампе и окрестностях";
+servicesTitle.innerText="Наши услуги";
+s1.innerText="Генеральная уборка";
+s2.innerText="Регулярная уборка";
+s3.innerText="После ремонта";
+why.innerText="Почему мы?";
+w1.innerText="✅ Опытные клинеры";
+w2.innerText="✅ Экологичная химия";
+w3.innerText="✅ Без выходных";
+w4.innerText="✅ Гарантия качества";
+contactTitle.innerText="Оставить заявку";
+callbtn.innerText="Позвонить";
+}
+else{
+subtitle.innerText="Premium cleaning in Tampa & surrounding areas";
+servicesTitle.innerText="Our Services";
+s1.innerText="Deep Cleaning";
+s2.innerText="Regular Cleaning";
+s3.innerText="Post Construction";
+why.innerText="Why Choose Us?";
+w1.innerText="✅ Experienced cleaners";
+w2.innerText="✅ Eco-friendly products";
+w3.innerText="✅ Open 7 days";
+w4.innerText="✅ Quality guarantee";
+contactTitle.innerText="Send Request";
+callbtn.innerText="Call Now";
+}
+}
+</script>
+
+</body>
+</html>
